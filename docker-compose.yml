@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  drools-excel-app:
+    build: .
+    container_name: drools-excel-learning
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - drools-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  drools-network:
+    driver: bridge

@@ -1,0 +1,63 @@
+package com.drools.excel.rules
+
+import com.drools.excel.model.LoanApplication
+
+// Rule 1: High Salary with Good Credit
+rule "High Salary Approved"
+    when
+        $loanApp : LoanApplication( salary >= 100000, creditScore > 700 )
+    then
+        $loanApp.setLoanStatus("APPROVED");
+        $loanApp.setApprovalReason("High salary and excellent credit score");
+        System.out.println("✓ Rule Fired: High Salary Approved - " + $loanApp.getApplicantName());
+end
+
+// Rule 2: Medium Salary with Good Credit
+rule "Medium Salary with Good Credit"
+    when
+        $loanApp : LoanApplication( salary >= 50000, salary < 100000, creditScore > 650 )
+    then
+        $loanApp.setLoanStatus("APPROVED");
+        $loanApp.setApprovalReason("Medium salary with acceptable credit score");
+        System.out.println("✓ Rule Fired: Medium Salary with Good Credit - " + $loanApp.getApplicantName());
+end
+
+// Rule 3: Low Credit Score Rejected
+rule "Low Credit Score Rejected"
+    when
+        $loanApp : LoanApplication( creditScore <= 600 )
+    then
+        $loanApp.setLoanStatus("REJECTED");
+        $loanApp.setApprovalReason("Credit score is too low for approval");
+        System.out.println("✗ Rule Fired: Low Credit Score Rejected - " + $loanApp.getApplicantName());
+end
+
+// Rule 4: Young Professional with Good Income
+rule "Young Professional Approved"
+    when
+        $loanApp : LoanApplication( age >= 22, age <= 32, salary >= 60000, creditScore > 650 )
+    then
+        $loanApp.setLoanStatus("APPROVED");
+        $loanApp.setApprovalReason("Young professional with stable income and good credit");
+        System.out.println("✓ Rule Fired: Young Professional Approved - " + $loanApp.getApplicantName());
+end
+
+// Rule 5: Low Salary Rejected
+rule "Low Salary Rejected"
+    when
+        $loanApp : LoanApplication( salary < 30000, creditScore < 700 )
+    then
+        $loanApp.setLoanStatus("REJECTED");
+        $loanApp.setApprovalReason("Insufficient income for the requested loan amount");
+        System.out.println("✗ Rule Fired: Low Salary Rejected - " + $loanApp.getApplicantName());
+end
+
+// Rule 6: High Debt to Income Ratio
+rule "High Debt to Income Rejected"
+    when
+        $loanApp : LoanApplication( loanAmount > salary * 10 )
+    then
+        $loanApp.setLoanStatus("REJECTED");
+        $loanApp.setApprovalReason("Loan amount exceeds debt-to-income ratio limit");
+        System.out.println("✗ Rule Fired: High Debt to Income Rejected - " + $loanApp.getApplicantName());
+end

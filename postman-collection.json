@@ -1,0 +1,159 @@
+{
+  "info": {
+    "_postman_id": "drools-excel-collection",
+    "name": "Drools Excel Learning - API Collection",
+    "description": "Collection for testing Drools Excel Loan Decision Engine API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "health"]
+        }
+      }
+    },
+    {
+      "name": "Evaluate Loan - High Income",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicantName\": \"John Doe\",\n  \"age\": 35,\n  \"salary\": 120000,\n  \"loanAmount\": 350000,\n  \"creditScore\": 750,\n  \"employmentStatus\": \"EMPLOYED\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/evaluate-loan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "evaluate-loan"]
+        }
+      }
+    },
+    {
+      "name": "Evaluate Loan - Low Credit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicantName\": \"Bob Johnson\",\n  \"age\": 45,\n  \"salary\": 45000,\n  \"loanAmount\": 200000,\n  \"creditScore\": 580,\n  \"employmentStatus\": \"UNEMPLOYED\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/evaluate-loan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "evaluate-loan"]
+        }
+      }
+    },
+    {
+      "name": "Evaluate Loan - Young Professional",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicantName\": \"Alice Brown\",\n  \"age\": 26,\n  \"salary\": 65000,\n  \"loanAmount\": 200000,\n  \"creditScore\": 720,\n  \"employmentStatus\": \"EMPLOYED\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/evaluate-loan",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "evaluate-loan"]
+        }
+      }
+    },
+    {
+      "name": "Get Sample Applications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/sample-applications",
+          "host": ["{{base_url}}"],
+          "path": ["api", "sample-applications"]
+        }
+      }
+    },
+    {
+      "name": "Get Current Rules",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/rules",
+          "host": ["{{base_url}}"],
+          "path": ["api", "rules"]
+        }
+      }
+    },
+    {
+      "name": "Upload Excel Rules",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/upload-excel",
+          "host": ["{{base_url}}"],
+          "path": ["api", "upload-excel"]
+        }
+      }
+    },
+    {
+      "name": "Web Evaluate Loan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicantName\": \"Jane Smith\",\n  \"age\": 28,\n  \"salary\": 75000,\n  \"loanAmount\": 250000,\n  \"creditScore\": 680,\n  \"employmentStatus\": \"EMPLOYED\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["api", "evaluate"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
